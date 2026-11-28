@@ -1,0 +1,10 @@
+{
+  "name": "vitb-events-brag",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "hyperframes dev",
+    "check": "hyperframes check",
+    "render": "hyperframes render"
+  }
+}

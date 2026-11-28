@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>VITB Events — Launch Video</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: block;
+        src: url("assets/fonts/PlusJakartaSans.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2");
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #080A12;
+        color: #FFFFFF;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #080A12;
+      }
+
+      /* ── Persistent Shared Atmospheric Canvas (Untimed Layer) ──────────── */
+      #bg-stage {
+        position: absolute;
+        inset: 0;
+        background-color: #080A12;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .bg-glow-wrap-1 {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      #bg-glow-primary {
+        width: 1240px;
+        height: 820px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(83, 109, 255, 0.24) 0%, rgba(83, 109, 255, 0.08) 45%, rgba(8, 10, 18, 0) 74%);
+        will-change: transform, opacity;
+      }
+
+      .bg-glow-wrap-2 {
+        position: absolute;
+        top: -220px;
+        right: -180px;
+        width: 980px;
+        height: 980px;
+        pointer-events: none;
+      }
+
+      #bg-glow-secondary {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(144, 104, 255, 0.22) 0%, rgba(144, 104, 255, 0.05) 48%, rgba(8, 10, 18, 0) 72%);
+        will-change: transform, opacity;
+      }
+
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(169, 177, 199, 0.075) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(169, 177, 199, 0.075) 1px, transparent 1px);
+        background-size: 96px 96px;
+        opacity: 0.55;
+      }
+
+      .bg-orbit-frame {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #bg-orbit-ring {
+        width: 1380px;
+        height: 1380px;
+        border-radius: 50%;
+        border: 2px solid rgba(83, 109, 255, 0.16);
+        will-change: transform;
+      }
+
+      #bg-rim-top {
+        position: absolute;
+        top: 38px;
+        left: 64px;
+        right: 64px;
+        height: 2px;
+        background: #536DFF;
+        opacity: 0.22;
+      }
+
+      .hud-chrome {
+        position: absolute;
+        top: 52px;
+        left: 72px;
+        right: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 2;
+      }
+
+      .brand-lock {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand-mark-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background-color: #315EF4;
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-wordmark {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+      }
+
+      .hud-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: #A9B1C7;
+      }
+
+      /* ── Timed Scene Clips ───────────────────────────────────────────── */
+      .clip {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+      }
+
+      .scene-layer {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 126px 84px 72px 84px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        will-change: transform, opacity;
+      }
+
+      .mono-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      /* ── SCENE 1: Hero Hook ──────────────────────────────────────────── */
+      #scene-1 .scene-layer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 64px;
+      }
+
+      .s1-copy {
+        width: 960px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        z-index: 2;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background-color: #101426;
+        border: 2px solid #315EF4;
+      }
+
+      .live-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #22AD76;
+        display: inline-block;
+      }
+
+      .live-pill-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #FFFFFF;
+      }
+
+      .hero-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .hero-line-clip {
+        overflow: hidden;
+      }
+
+      .hero-word {
+        display: block;
+        font-size: 98px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        word-spacing: 0.06em;
+        color: #FFFFFF;
+      }
+
+      .hero-word.accent-stage {
+        color: #8CA1FF;
+      }
+
+      .hero-sub {
+        font-size: 34px;
+        line-height: 1.38;
+        font-weight: 500;
+        color: #C7CFE3;
+        max-width: 780px;
+      }
+
+      .hero-rule {
+        width: 440px;
+        height: 4px;
+        background: #315EF4;
+        transform-origin: left center;
+      }
+
+      .s1-visual-card {
+        width: 720px;
+        height: 760px;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 2px solid rgba(140, 161, 255, 0.35);
+        background-color: #101426;
+        position: relative;
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+      }
+
+      .photo-zoom {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        will-change: transform;
+      }
+
+      .photo-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 25%, rgba(8, 10, 18, 0.08) 0%, rgba(8, 10, 18, 0.88) 88%);
+      }
+
+      .s1-photo-caption {
+        position: absolute;
+        left: 36px;
+        right: 36px;
+        bottom: 34px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .cap-tag {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background-color: #315EF4;
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+      }
+
+      .cap-title {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+      }
+
+      .cap-sub {
+        font-size: 28px;
+        color: #C7CFE3;
+        margin-top: 6px;
+      }
+
+      /* ── SCENE 2: Asymmetric Event Showcase ─────────────────────────── */
+      #scene-2 .scene-layer {
+        justify-content: space-between;
+        padding-top: 128px;
+        padding-bottom: 64px;
+      }
+
+      .s2-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 48px;
+      }
+
+      .s2-title {
+        font-size: 74px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        word-spacing: 0.05em;
+        line-height: 1.06;
+        color: #FFFFFF;
+        max-width: 980px;
+      }
+
+      .s2-right-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .s2-pill {
+        padding: 12px 22px;
+        border-radius: 14px;
+        background-color: #101426;
+        border: 2px solid rgba(140, 161, 255, 0.45);
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .s2-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr 1fr;
+        gap: 28px;
+        height: 610px;
+        align-items: stretch;
+      }
+
+      .event-mosaic-card {
+        position: relative;
+        border-radius: 26px;
+        overflow: hidden;
+        background-color: #101426;
+        border: 2px solid rgba(169, 177, 199, 0.25);
+        box-shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
+        will-change: transform, opacity;
+      }
+
+      .event-mosaic-card.featured {
+        border-color: rgba(83, 109, 255, 0.65);
+      }
+
+      .card-photo-box {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .card-dark-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(8, 10, 18, 0.48);
+      }
+
+      .card-footer-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 32px;
+        background-color: #101426;
+        border-top: 2px solid rgba(169, 177, 199, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-kicker-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-badge {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background-color: #315EF4;
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .card-badge.violet {
+        background-color: #6B3FE8;
+      }
+
+      .card-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        color: #C7CFE3;
+      }
+
+      .card-heading {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+      }
+
+      .card-venue {
+        font-size: 28px;
+        color: #B9C2D9;
+      }
+
+      /* ── SCENE 3: Student Interaction -> Apple Wallet Pass ──────────── */
+      #scene-3 .scene-layer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 56px;
+      }
+
+      .discover-window {
+        width: 840px;
+        background-color: #FFFFFF;
+        color: #17191F;
+        border-radius: 28px;
+        padding: 44px;
+        border: 3px solid #D9DFEE;
+        box-shadow: 0 38px 90px rgba(0, 0, 0, 0.55);
+        position: relative;
+      }
+
+      .win-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 24px;
+        border-bottom: 2px solid #E9EBF0;
+        margin-bottom: 28px;
+      }
+
+      .win-brand {
+        font-size: 28px;
+        font-weight: 800;
+        color: #17191F;
+      }
+
+      .win-status {
+        padding: 8px 16px;
+        border-radius: 999px;
+        background-color: #EAF0FF;
+        color: #2146CC;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .win-event-title {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #17191F;
+        margin-bottom: 12px;
+      }
+
+      .win-event-desc {
+        font-size: 28px;
+        line-height: 1.4;
+        color: #444B5C;
+        margin-bottom: 28px;
+      }
+
+      .win-meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 34px;
+      }
+
+      .win-meta-box {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background-color: #F7F8FA;
+        border: 2px solid #E9EBF0;
+      }
+
+      .win-meta-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        color: #4A5264;
+        margin-bottom: 6px;
+      }
+
+      .win-meta-val {
+        font-size: 28px;
+        font-weight: 700;
+        color: #17191F;
+      }
+
+      .cta-zone {
+        position: relative;
+        width: 100%;
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #reserve-btn {
+        width: 100%;
+        height: 82px;
+        border-radius: 16px;
+        background-color: #315EF4;
+        color: #FFFFFF;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        will-change: transform, background-color;
+      }
+
+      .ripple-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .click-ripple {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #315EF4;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #sim-cursor {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        z-index: 20;
+        will-change: transform, opacity;
+      }
+
+      /* Right side: Digital Wallet Pass */
+      .pass-column {
+        width: 780px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .pass-section-title {
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: #FFFFFF;
+      }
+
+      #digital-pass-card {
+        background-color: #101426;
+        border-radius: 28px;
+        border: 3px solid #536DFF;
+        padding: 38px;
+        box-shadow: 0 38px 96px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        will-change: transform, opacity;
+      }
+
+      .pass-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .pass-confirmed-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background-color: #0D4B34;
+        border: 2px solid #22AD76;
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .pass-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .pass-details {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+      }
+
+      .pass-event-name {
+        font-size: 36px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+
+      .pass-info-line {
+        font-size: 29px;
+        color: #C7CFE3;
+      }
+
+      .pass-serial {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #93A8FF;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background-color: #080A12;
+        border: 2px solid rgba(140, 161, 255, 0.25);
+        display: inline-block;
+      }
+
+      .qr-box {
+        width: 230px;
+        height: 230px;
+        padding: 16px;
+        border-radius: 20px;
+        background-color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* ── SCENE 4: Club Stage & Multi-Venue Campus Calendar ──────────── */
+      #scene-4 .scene-layer {
+        justify-content: space-between;
+      }
+
+      .s4-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 48px;
+      }
+
+      .s4-heading {
+        font-size: 74px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        word-spacing: 0.05em;
+        line-height: 1.06;
+        color: #FFFFFF;
+        max-width: 1020px;
+      }
+
+      .s4-sub {
+        font-size: 32px;
+        color: #C7CFE3;
+        margin-top: 14px;
+      }
+
+      .s4-grid {
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 36px;
+        align-items: stretch;
+        height: 560px;
+      }
+
+      .kpi-panel {
+        background-color: #101426;
+        border-radius: 26px;
+        border: 2px solid rgba(140, 161, 255, 0.35);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .kpi-num-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      #rsvp-counter {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 104px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: #FFFFFF;
+        display: inline-block;
+        transform-origin: left center;
+      }
+
+      #rsvp-suffix {
+        font-size: 64px;
+        font-weight: 800;
+        color: #8CA1FF;
+        display: inline-block;
+      }
+
+      .kpi-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .kpi-bar-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .kpi-bar-head {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: #C7CFE3;
+      }
+
+      .kpi-track {
+        width: 100%;
+        height: 14px;
+        border-radius: 999px;
+        background-color: #080A12;
+        overflow: hidden;
+      }
+
+      .kpi-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background-color: #315EF4;
+        transform-origin: left center;
+      }
+
+      .kpi-fill.violet {
+        background-color: #7D54FA;
+      }
+
+      .calendar-panel {
+        background-color: #101426;
+        border-radius: 26px;
+        border: 2px solid rgba(169, 177, 199, 0.25);
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .cal-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 18px;
+        border-bottom: 2px solid rgba(169, 177, 199, 0.16);
+      }
+
+      .cal-heading {
+        font-size: 32px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+
+      .cal-status-pill {
+        padding: 10px 18px;
+        border-radius: 999px;
+        background-color: #0D4B34;
+        border: 2px solid #22AD76;
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .venue-slot-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px;
+        border-radius: 18px;
+        background-color: #080A12;
+        border: 2px solid rgba(140, 161, 255, 0.24);
+        gap: 24px;
+      }
+
+      .slot-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .slot-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+
+      .slot-venue {
+        font-size: 28px;
+        color: #B9C2D9;
+      }
+
+      .slot-time-pill {
+        padding: 10px 18px;
+        border-radius: 12px;
+        background-color: #1A2347;
+        border: 2px solid #536DFF;
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* ── SCENE 5: Outro Payoff ───────────────────────────────────────── */
+      #scene-5 .scene-layer {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .s5-badge {
+        padding: 12px 24px;
+        border-radius: 999px;
+        background-color: #101426;
+        border: 2px solid #536DFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #FFFFFF;
+      }
+
+      .s5-title {
+        font-size: 104px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        word-spacing: 0.08em;
+        line-height: 1.04;
+        color: #FFFFFF;
+        max-width: 1520px;
+      }
+
+      .s5-sub {
+        font-size: 32px;
+        font-weight: 500;
+        color: #C7CFE3;
+      }
+
+      .s5-cta-pill {
+        margin-top: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 46px;
+        border-radius: 999px;
+        background-color: #315EF4;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 800;
+        box-shadow: 0 24px 64px rgba(49, 94, 244, 0.45);
+      }
+
+      .s5-foot-strip {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: #A9B1C7;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="22"
+    >
+      <!-- Persistent Shared Midnight Background (Untimed, Always Active) -->
+      <div id="bg-stage" aria-hidden="true">
+        <div id="bg-grid"></div>
+        <div class="bg-glow-wrap-1">
+          <div id="bg-glow-primary"></div>
+        </div>
+        <div class="bg-glow-wrap-2" data-layout-allow-overflow>
+          <div id="bg-glow-secondary"></div>
+        </div>
+        <div class="bg-orbit-frame">
+          <div id="bg-orbit-ring"></div>
+        </div>
+        <div id="bg-rim-top"></div>
+
+        <!-- Subtle Persistent Chrome -->
+        <div class="hud-chrome" data-layout-ignore>
+          <div class="brand-lock">
+            <div class="brand-mark-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 7L12 18L19 7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="5.5" r="2" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <span class="brand-wordmark">VITB EVENTS</span>
+          </div>
+          <div class="hud-meta">VIT BHOPAL · NOV – DEC 2026</div>
+        </div>
+      </div>
+
+      <!-- SCENE 1 (0.00s - 3.95s): Cinematic Launch Hook -->
+      <section id="scene-1" class="clip" data-start="0" data-duration="3.95" data-track-index="1">
+        <div id="s1-layer" class="scene-layer">
+          <div class="s1-copy">
+            <div id="s1-live-pill" class="live-pill" data-layout-ignore>
+              <span class="live-dot"></span>
+              <span class="live-pill-text">THE CAMPUS IS ALIVE</span>
+            </div>
+
+            <div class="hero-stack">
+              <div class="hero-line-clip" data-layout-allow-overflow><span id="s1-w1" class="hero-word" data-layout-allow-overflow>YOUR CAMPUS.</span></div>
+              <div class="hero-line-clip" data-layout-allow-overflow><span id="s1-w2" class="hero-word" data-layout-allow-overflow>YOUR MOMENT.</span></div>
+              <div class="hero-line-clip" data-layout-allow-overflow><span id="s1-w3" class="hero-word accent-stage" data-layout-allow-overflow>YOUR STAGE.</span></div>
+            </div>
+
+            <div id="s1-rule" class="hero-rule"></div>
+
+            <p id="s1-sub" class="hero-sub">
+              One Campus. Every Event.
+            </p>
+          </div>
+
+          <div id="s1-visual" class="s1-visual-card" data-layout-allow-overflow>
+            <img id="s1-hero-img" class="photo-zoom" src="assets/images/landing-hero-stage.jpg" alt="VIT Bhopal Campus Live Stage" />
+            <div class="photo-scrim"></div>
+            <div id="s1-photo-caption" class="s1-photo-caption">
+              <div>
+                <div class="cap-tag" data-layout-ignore>FEATURED CARNIVAL</div>
+                <div class="cap-title">samVITya'26 · Three-Day Tech Carnival</div>
+                <div class="cap-sub">Dec 4–6 · Main Amphitheatre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2 (3.50s - 9.25s): Asymmetric Campus Event Showcase -->
+      <section id="scene-2" class="clip" data-start="3.50" data-duration="5.75" data-track-index="2">
+        <div id="s2-layer" class="scene-layer">
+          <div class="s2-header">
+            <h2 id="s2-title" class="s2-title">Something is always happening.</h2>
+            <div id="s2-meta" class="s2-right-meta" data-layout-ignore>
+              <div class="s2-pill">NOV 27 – DEC 12 · LIVE SCHEDULE</div>
+            </div>
+          </div>
+
+          <div class="s2-grid">
+            <!-- Featured Large Card -->
+            <div id="ev-card-1" class="event-mosaic-card featured">
+              <div class="card-photo-box" data-layout-allow-overflow>
+                <img id="ev-img-1" class="photo-zoom" src="assets/images/event-cultural-night.jpg" alt="samVITya Sufi Night and Concerts" />
+                <div class="card-dark-overlay"></div>
+              </div>
+              <div class="card-footer-band">
+                <div class="card-kicker-row" data-layout-ignore>
+                  <span class="card-badge">TECH CARNIVAL</span>
+                  <span class="card-date">DEC 4 – 6</span>
+                </div>
+                <div class="card-heading">samVITya'26 · Concerts &amp; CIPHERX</div>
+                <div class="card-venue">Main Amphitheatre</div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div id="ev-card-2" class="event-mosaic-card">
+              <div class="card-photo-box" data-layout-allow-overflow>
+                <img id="ev-img-2" class="photo-zoom" src="assets/images/event-hackathon.jpg" alt="Health Hackathon 3.0" />
+                <div class="card-dark-overlay"></div>
+              </div>
+              <div class="card-footer-band">
+                <div class="card-kicker-row" data-layout-ignore>
+                  <span class="card-badge violet">HACKATHON</span>
+                  <span class="card-date">NOV 30</span>
+                </div>
+                <div class="card-heading">Health Hackathon 3.0</div>
+                <div class="card-venue">VITB × Johns Hopkins</div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div id="ev-card-3" class="event-mosaic-card">
+              <div class="card-photo-box" data-layout-allow-overflow>
+                <img id="ev-img-3" class="photo-zoom" src="assets/images/event-ai-summit.jpg" alt="Tech Frenzy Expo" />
+                <div class="card-dark-overlay"></div>
+              </div>
+              <div class="card-footer-band">
+                <div class="card-kicker-row" data-layout-ignore>
+                  <span class="card-badge">TODAY · EXPO</span>
+                  <span class="card-date">5:30 PM</span>
+                </div>
+                <div class="card-heading">Tech Frenzy Kickoff</div>
+                <div class="card-venue">AB2 Parking Area</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3 (8.80s - 14.45s): Instant Student RSVP -> Apple Wallet QR Pass -->
+      <section id="scene-3" class="clip" data-start="8.80" data-duration="5.65" data-track-index="1">
+        <div id="s3-layer" class="scene-layer">
+          <!-- Left: Crisp Student Discover Sheet -->
+          <div id="discover-sheet" class="discover-window">
+            <div class="win-topbar" data-layout-ignore>
+              <span class="win-brand">Student Discover</span>
+              <span class="win-status">SEATS AVAILABLE</span>
+            </div>
+            <h2 class="win-event-title">samVITya'26 · Day 01</h2>
+            <p class="win-event-desc">
+              Dec 4 · Tejash Band Sufi Night &amp; Keynotes.
+            </p>
+            <div class="win-meta-grid">
+              <div class="win-meta-box">
+                <div class="win-meta-label" data-layout-ignore>DATE &amp; GATE</div>
+                <div class="win-meta-val">Fri, Dec 4 · 6:30 PM</div>
+              </div>
+              <div class="win-meta-box">
+                <div class="win-meta-label" data-layout-ignore>VENUE</div>
+                <div class="win-meta-val">Main Amphitheatre</div>
+              </div>
+            </div>
+
+            <div class="cta-zone">
+              <button id="reserve-btn" type="button">
+                <span id="reserve-btn-label">Reserve Campus Pass</span>
+              </button>
+              <div class="ripple-stage">
+                <div id="ripple-1" class="click-ripple"></div>
+                <div id="ripple-2" class="click-ripple"></div>
+                <!-- Driven Pointer Cursor centered cleanly relative to the CTA button -->
+                <div id="sim-cursor" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 36 36" fill="none">
+                    <path d="M6 4L28 16L17 19.5L13 30L6 4Z" fill="#17191F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Apple Wallet Digital Event Pass -->
+          <div class="pass-column">
+            <h3 id="pass-heading" class="pass-section-title">One tap to digital gate pass.</h3>
+
+            <div id="digital-pass-card">
+              <div class="pass-head" data-layout-ignore>
+                <span class="mono-label" style="color: #8CA1FF;">VITB DIGITAL EVENT PASS</span>
+                <div id="pass-badge" class="pass-confirmed-badge">
+                  <span>CONFIRMED · GATE OPEN</span>
+                </div>
+              </div>
+
+              <div class="pass-body">
+                <div class="pass-details">
+                  <div class="pass-event-name">samVITya'26 · Day 01</div>
+                  <div class="pass-info-line">Main Amphitheatre · Dec 4</div>
+                  <div class="pass-info-line" data-layout-ignore>Verified Campus ID</div>
+                  <div data-layout-ignore>
+                    <span class="pass-serial">ID: VITB-2026-SM01-10428</span>
+                  </div>
+                </div>
+
+                <div class="qr-box">
+                  <svg id="qr-svg" width="198" height="198" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4 (14.00s - 18.20s): Club Stage & Multi-Venue Campus Calendar -->
+      <section id="scene-4" class="clip" data-start="14.00" data-duration="4.20" data-track-index="2">
+        <div id="s4-layer" class="scene-layer">
+          <div class="s4-top">
+            <div>
+              <span class="mono-label" data-layout-ignore style="color: #8CA1FF; display: block; margin-bottom: 14px;">CLUB STAGE &amp; ADMIN CALENDAR</span>
+              <h2 id="s4-heading" class="s4-heading">Got an event? Give it a stage.</h2>
+              <p id="s4-sub" class="s4-sub">Your weekend, figured out.</p>
+            </div>
+          </div>
+
+          <div class="s4-grid">
+            <div id="kpi-card" class="kpi-panel">
+              <div>
+                <div class="mono-label" data-layout-ignore style="color: #C7CFE3; margin-bottom: 12px;">LIVE CAMPUS REGISTRATIONS</div>
+                <div class="kpi-num-wrap">
+                  <span id="rsvp-counter">0</span><span id="rsvp-suffix">+</span>
+                </div>
+              </div>
+
+              <div class="kpi-bars" data-layout-ignore>
+                <div class="kpi-bar-row">
+                  <div class="kpi-bar-head"><span>samVITya'26 Pass Velocity</span><span>94% FULL</span></div>
+                  <div class="kpi-track"><div id="bar-fill-1" class="kpi-fill"></div></div>
+                </div>
+                <div class="kpi-bar-row">
+                  <div class="kpi-bar-head"><span>Health Hackathon Teams</span><span>82% FULL</span></div>
+                  <div class="kpi-track"><div id="bar-fill-2" class="kpi-fill violet"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="cal-panel" class="calendar-panel">
+              <div class="cal-header-row">
+                <span class="cal-heading">Campus Calendar</span>
+                <span id="cal-status-pill" data-layout-ignore class="cal-status-pill">0 VENUE CLASHES</span>
+              </div>
+
+              <div id="slot-1" class="venue-slot-row">
+                <div class="slot-left">
+                  <div class="slot-title">Mini Education Fair (USA)</div>
+                  <div class="slot-venue">Auditorium, AB1</div>
+                </div>
+                <div class="slot-time-pill" data-layout-ignore>TODAY · 10:00 AM</div>
+              </div>
+
+              <div id="slot-2" class="venue-slot-row">
+                <div class="slot-left">
+                  <div class="slot-title">Tech Frenzy Kickoff Expo</div>
+                  <div class="slot-venue">AB2 Parking Area</div>
+                </div>
+                <div class="slot-time-pill" data-layout-ignore>TODAY · 5:30 PM</div>
+              </div>
+
+              <div id="slot-3" class="venue-slot-row">
+                <div class="slot-left">
+                  <div class="slot-title">samVITya'26 &amp; CIPHERX</div>
+                  <div class="slot-venue">Main Amphitheatre</div>
+                </div>
+                <div class="slot-time-pill" data-layout-ignore>DEC 4 – 6 · ALL DAY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5 (17.75s - 22.00s): Brand Payoff & Call to Action -->
+      <section id="scene-5" class="clip" data-start="17.75" data-duration="4.25" data-track-index="1">
+        <div id="s5-layer" class="scene-layer">
+          <div id="s5-badge" class="s5-badge" data-layout-ignore>THE CAMPUS NEVER STOPS</div>
+          <h2 id="s5-title" class="s5-title">BE THERE WHEN IT HAPPENS.</h2>
+          <p id="s5-sub" class="s5-sub">One Campus. Every Event. One Platform.</p>
+          <div id="s5-cta" class="s5-cta-pill">
+            <span>Explore Campus Events</span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="s5-foot" class="s5-foot-strip" data-layout-ignore>
+            <span>STUDENT DISCOVERY</span>
+            <span>·</span>
+            <span>CLUB COMMAND CENTER</span>
+            <span>·</span>
+            <span>MULTI-VENUE CALENDAR</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track 10: Electronic Music Bed with Clean Fade-In & Fade-Out -->
+      <audio
+        id="bgm-track"
+        src="assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3"
+        data-start="0"
+        data-duration="22"
+        data-track-index="10"
+        data-volume="0.34"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.7,"v":0.34},{"t":20.0,"v":0.34},{"t":22.0,"v":0}]}]}'
+      ></audio>
+
+      <!-- Track 11..18: Signature Motion-Matched SFX (Clean 8-Track Mix) -->
+      <audio id="sfx-s1-slam" src="assets/sfx/impact/impactSoft_medium_001.ogg" data-start="1.60" data-duration="0.18" data-track-index="11" data-volume="0.58"></audio>
+      <audio id="sfx-t1-push" src="assets/sfx/impact/impactSoft_medium_004.ogg" data-start="3.55" data-duration="0.14" data-track-index="12" data-volume="0.54"></audio>
+      <audio id="sfx-card-1" src="assets/sfx/casino/card-slide-1.ogg" data-start="4.75" data-duration="0.60" data-track-index="13" data-volume="0.42"></audio>
+      <audio id="sfx-t2-zoom" src="assets/sfx/impact/impactSoft_medium_002.ogg" data-start="8.85" data-duration="0.13" data-track-index="14" data-volume="0.52"></audio>
+      <audio id="sfx-cta-click" src="assets/sfx/interface/click_003.ogg" data-start="10.54" data-duration="0.01" data-track-index="15" data-volume="0.72"></audio>
+      <audio id="sfx-qr-lock" src="assets/sfx/impact/impactBell_heavy_000.ogg" data-start="12.60" data-duration="1.48" data-track-index="16" data-volume="0.62"></audio>
+      <audio id="sfx-t3-whip" src="assets/sfx/impact/impactSoft_medium_003.ogg" data-start="14.10" data-duration="0.14" data-track-index="17" data-volume="0.52"></audio>
+      <audio id="sfx-payoff-chime" src="assets/sfx/interface/bong_001.ogg" data-start="18.08" data-duration="0.12" data-track-index="18" data-volume="0.50"></audio>
+    </div>
+
+    <script>
+      // Pre-extracted 30fps audio envelopes for happy-beats-business-moves-vol-11 (no runtime FFT or fetch)
+      const AUDIO_BASS = [
+        0.191,0.388,0.721,0.809,0.539,0.271,0.092,0.022,0.008,0.01,0.011,0.01,0.013,0.007,0.006,0.044,0.231,0.407,0.779,0.75,
+        0.483,0.2,0.064,0.013,0.01,0.003,0.003,0.005,0.003,0.004,0.005,0.048,0.296,0.456,0.818,0.692,0.41,0.164,0.04,0.016,
+        0.012,0.004,0.004,0.014,0.015,0.006,0.018,0.104,0.299,0.568,0.808,0.655,0.365,0.129,0.028,0.012,0.006,0.003,0.003,0.004,
+        0.006,0.008,0.015,0.111,0.315,0.685,0.757,0.431,0.335,0.243,0.125,0.137,0.107,0.125,0.116,0.116,0.117,0.122,0.089,0.222,
+        0.397,0.799,0.715,0.411,0.297,0.206,0.083,0.109,0.114,0.098,0.096,0.109,0.105,0.096,0.097,0.207,0.461,0.785,0.689,0.407,
+        0.29,0.136,0.076,0.085,0.086,0.078,0.08,0.097,0.067,0.098,0.083,0.256,0.49,0.775,0.62,0.379,0.256,0.088,0.068,0.067,
+        0.072,0.072,0.072,0.076,0.069,0.056,0.058,0.317,0.585,0.794,0.643,0.329,0.086,0.029,0.021,0.031,0.018,0.008,0.022,0.014,
+        0.006,0.014,0.145,0.348,0.653,0.74,0.564,0.294,0.09,0.04,0.013,0.012,0.006,0.007,0.01,0.019,0.011,0.027,0.133,0.373,
+        0.749,0.747,0.497,0.234,0.06,0.026,0.003,0.01,0.015,0.01,0.014,0.02,0.012,0.035,0.207,0.423,0.8,0.684,0.445,0.203,
+        0.064,0.018,0.013,0.01,0.01,0.008,0.015,0.013,0.021,0.135,0.297,0.557,0.857,0.653,0.36,0.205,0.035,0.1,0.063,0.073,
+        0.079,0.064,0.071,0.077,0.057,0.217,0.239,0.544,0.792,0.677,0.278,0.165,0.041,0.063,0.059,0.054,0.06,0.061,0.045,0.064,
+        0.055,0.228,0.284,0.647,0.752,0.579,0.235,0.147,0.043,0.049,0.055,0.044,0.045,0.047,0.046,0.048,0.068,0.25,0.346,0.735,
+        0.686,0.509,0.207,0.09,0.041,0.049,0.043,0.035,0.039,0.042,0.045,0.045,0.039,0.277,0.43,0.803,0.675,0.425,0.183,0.039,
+        0.006,0.008,0.006,0.003,0.002,0.005,0.004,0.012,0.128,0.265,0.477,0.817,0.691,0.365,0.13,0.032,0.016,0.006,0.003,0.003,
+        0.005,0.007,0.007,0.01,0.101,0.32,0.64,0.795,0.564,0.28,0.098,0.01,0.004,0.005,0.001,0.009,0.01,0.011,0.01,0.069,
+        0.104,0.298,0.719,0.801,0.552,0.274,0.098,0.027,0.006,0.005,0.008,0.005,0.007,0.004,0.006,0.041,0.169,0.487,0.779,0.673,
+        0.355,0.291,0.186,0.127,0.12,0.113,0.115,0.124,0.116,0.123,0.103,0.063,0.223,0.489,0.797,0.628,0.339,0.263,0.142,0.087,
+        0.123,0.093,0.104,0.107,0.095,0.107,0.122,0.115,0.277,0.609,0.821,0.575,0.361,0.243,0.097,0.079,0.087,0.082,0.086,0.082,
+        0.084,0.084,0.1,0.165,0.323,0.609,0.783,0.504,0.324,0.19,0.054,0.075,0.068,0.077,0.068,0.066,0.078,0.077,0.037,0.206,
+        0.393,0.711,0.796,0.502,0.259,0.097,0.016,0.018,0.013,0.007,0.01,0.029,0.007,0.02,0.063,0.2,0.426,0.764,0.706,0.443,
+        0.187,0.031,0.016,0.007,0.017,0.009,0.016,0.008,0.009,0.012,0.077,0.181,0.519,0.762,0.648,0.383,0.164,0.033,0.017,0.01,
+        0.01,0.009,0.013,0.009,0.016,0.01,0.064,0.278,0.504,0.814,0.618,0.34,0.12,0.015,0.015,0.011,0.01,0.01,0.011,0.011,
+        0.01,0.022,0.053,0.138,0.116,0.066,0.095,0.065,0.092,0.073,0.111,0.077,0.068,0.076,0.08,0.081,0.077,0.086,0.087,0.069,
+        0.077,0.069,0.077,0.058,0.074,0.058,0.069,0.073,0.065,0.061,0.076,0.051,0.072,0.097,0.049,0.012,0.008,0.002,0.002,0.002,
+        0.002,0.003,0.001,0.002,0.001,0.002,0.003,0.001,0.001,0.002,0.001,0.002,0.001,0.001,0.001,0.001,0.001,0.001,0.003,0.003,
+        0.002,0.003,0.002,0.001,0.004,0.332,0.668,0.804,0.584,0.411,0.296,0.126,0.026,0.057,0.06,0.012,0.017,0.013,0.007,0.008,
+        0.031,0.385,0.803,0.786,0.506,0.373,0.218,0.099,0.07,0.122,0.034,0.017,0.005,0.009,0.012,0.006,0.035,0.473,0.727,0.692,
+        0.482,0.315,0.215,0.097,0.096,0.095,0.012,0.006,0.008,0.018,0.008,0.011,0.083,0.546,0.856,0.682,0.489,0.353,0.188,0.073,
+        0.093,0.044,0.021,0.005,0.008,0.006,0.017,0.019,0.143,0.642,0.856,0.523,0.199,0.265,0.344,0.234,0.086,0.103,0.182,0.198,
+        0.211,0.191,0.197,0.153,0.225,0.697,0.805,0.479,0.191,0.333,0.317,0.184,0.117,0.197,0.184,0.204,0.198,0.207,0.195,0.127,
+        0.255,0.722,0.748,0.39,0.227,0.375,0.314,0.199,0.141,0.211,0.201,0.227,0.191,0.2,0.205,0.081,0.393,0.805,0.649,0.312,
+        0.281,0.384,0.264,0.132,0.071,0.172,0.214,0.217,0.212,0.21,0.174,0.135,0.598,0.79,0.661,0.451,0.274,0.169,0.086,0.127,
+        0.141,0.016,0.027,0.015,0.017,0.013,0.018,0.342,0.682,0.761,0.585,0.399,0.29,0.155,0.054,0.134,0.12,0.019,0.009,0.02
+      ];
+
+      // Build deterministic 21x21 QR vector matrix seeded for VITB-2026-SM01-10428
+      const qrSvg = document.getElementById("qr-svg");
+      const NS = "http://www.w3.org/2000/svg";
+      const qrCells = [];
+
+      function addFinder(ox, oy) {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            if (border || center) {
+              const rect = document.createElementNS(NS, "rect");
+              rect.setAttribute("x", ox + c);
+              rect.setAttribute("y", oy + r);
+              rect.setAttribute("width", "1");
+              rect.setAttribute("height", "1");
+              rect.setAttribute("rx", "0.14");
+              rect.setAttribute("fill", "#101426");
+              qrSvg.appendChild(rect);
+            }
+          }
+        }
+      }
+      addFinder(0, 0);
+      addFinder(14, 0);
+      addFinder(0, 14);
+
+      function inFinderZone(x, y) {
+        return (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+      }
+
+      const seedStr = "VITB-2026-SM01-10428";
+      for (let y = 0; y < 21; y++) {
+        for (let x = 0; x < 21; x++) {
+          if (inFinderZone(x, y)) continue;
+          const isTiming = (x === 6 || y === 6) && (x + y) % 2 === 0;
+          const hash = (seedStr.charCodeAt((x + y * 3) % seedStr.length) * 31 + x * 17 + y * 13) % 11;
+          if (isTiming || hash < 5) {
+            const rect = document.createElementNS(NS, "rect");
+            rect.setAttribute("x", x);
+            rect.setAttribute("y", y);
+            rect.setAttribute("width", "0.92");
+            rect.setAttribute("height", "0.92");
+            rect.setAttribute("rx", "0.18");
+            rect.setAttribute("fill", "#17191F");
+            rect.style.opacity = "0";
+            qrSvg.appendChild(rect);
+            qrCells.push(rect);
+          }
+        }
+      }
+
+      // Master Seek-Safe Timeline
+      const tl = gsap.timeline({ paused: true });
+
+      // Global Continuous Audio-Reactive Backdrop + Orbital Ring + Deterministic State (0s - 22s)
+      const bgGlowPrimary = document.getElementById("bg-glow-primary");
+      const bgGlowSecondary = document.getElementById("bg-glow-secondary");
+      const bgRimTop = document.getElementById("bg-rim-top");
+      const reserveBtnLabel = document.getElementById("reserve-btn-label");
+      const envProxy = { tick: 0 };
+
+      tl.to(envProxy, {
+        tick: 1,
+        duration: 22,
+        ease: "none",
+        onUpdate: () => {
+          const t = tl.time();
+          const frame = Math.min(AUDIO_BASS.length - 1, Math.max(0, Math.round(t * 30)));
+          const bass = AUDIO_BASS[frame];
+          bgGlowPrimary.style.transform = `scale(${(1 + bass * 0.14).toFixed(3)})`;
+          bgGlowPrimary.style.opacity = (0.68 + bass * 0.32).toFixed(3);
+          bgGlowSecondary.style.transform = `scale(${(1 + bass * 0.1).toFixed(3)})`;
+          bgRimTop.style.opacity = (0.20 + bass * 0.38).toFixed(3);
+          const nextLabel = t >= 10.72 ? "Pass Reserved" : "Reserve Campus Pass";
+          if (reserveBtnLabel.textContent !== nextLabel) {
+            reserveBtnLabel.textContent = nextLabel;
+          }
+        }
+      }, 0);
+
+      tl.fromTo("#bg-orbit-ring", { rotation: 0 }, { rotation: 110, duration: 22, ease: "none" }, 0);
+
+      // ─────────────────────────────────────────────────────────────────
+      // SCENE 1 (0.00s - 3.95s) — Strong Cue Lock at 1.60s
+      // ─────────────────────────────────────────────────────────────────
+      tl.fromTo("#s1-live-pill", { opacity: 0, y: -18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, 0.18);
+      tl.fromTo("#s1-visual", { opacity: 0, x: 70, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 0.90, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s1-hero-img", { scale: 1.0 }, { scale: 1.08, duration: 3.95, ease: "none" }, 0);
+      tl.fromTo("#s1-photo-caption", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.85);
+
+      // Reveal Hero Subtitle slightly earlier so reading hold >= 2.0s before transition
+      tl.fromTo("#s1-w1", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 0.55);
+      tl.fromTo("#s1-w2", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 0.95);
+      tl.fromTo("#s1-w3", { y: 90, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.48, ease: "expo.out" }, 1.48); // beat-locked 1.60s
+      tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 1.55);
+      tl.fromTo("#s1-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.40, ease: "power2.out" }, 1.40);
+
+      // Velocity-matched Handoff 1 -> 2 at T = 3.50s (crisp non-overlapping opacity crossover)
+      tl.fromTo("#s1-layer", { y: 0, opacity: 1, scale: 1 }, { y: -220, opacity: 0, scale: 0.96, duration: 0.20, ease: "power3.in", immediateRender: false }, 3.50);
+
+      // ─────────────────────────────────────────────────────────────────
+      // SCENE 2 (3.50s - 9.25s) — Strong Cues 3.70s, 5.80s, 6.34s
+      // ─────────────────────────────────────────────────────────────────
+      tl.fromTo("#s2-layer", { y: 180, opacity: 0, scale: 1.03 }, { y: 0, opacity: 1, scale: 1, duration: 0.30, ease: "power3.out" }, 3.72);
+      tl.fromTo("#s2-title", { x: -45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 3.76);
+      tl.fromTo("#s2-meta", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.40, ease: "power2.out" }, 3.90);
+
+      // Staggered card arrivals synced cleanly to 4.75s, 5.28s, 5.80s beats (2D transforms keep Fast Capture active)
+      tl.fromTo("#ev-card-1", { opacity: 0, y: 75, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 4.68);
+      tl.fromTo("#ev-card-2", { opacity: 0, y: 85, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 5.22);
+      tl.fromTo("#ev-card-3", { opacity: 0, y: 85, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.2)" }, 5.75);
+
+      // Subtle Ken Burns inside card photos (no transform conflict with outer card!)
+      tl.fromTo("#ev-img-1", { scale: 1.0 }, { scale: 1.08, duration: 5.5, ease: "none" }, 3.72);
+      tl.fromTo("#ev-img-2", { scale: 1.04 }, { scale: 1.0, duration: 5.5, ease: "none" }, 3.72);
+      tl.fromTo("#ev-img-3", { scale: 1.0 }, { scale: 1.07, duration: 5.5, ease: "none" }, 3.72);
+
+      // Scale-zoom Handoff 2 -> 3 at T = 8.80s (cue 8.96s)
+      tl.fromTo("#s2-layer", { scale: 1, opacity: 1 }, { scale: 1.10, opacity: 0, duration: 0.20, ease: "power3.in", immediateRender: false }, 8.80);
+
+      // ─────────────────────────────────────────────────────────────────
+      // SCENE 3 (8.80s - 14.45s) — Click 10.54s, QR Pass Stamp 12.65s
+      // ─────────────────────────────────────────────────────────────────
+      tl.fromTo("#s3-layer", { scale: 0.90, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "power4.out" }, 9.02);
+      tl.fromTo("#discover-sheet", { x: -48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 9.05);
+      tl.fromTo("#pass-heading", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 9.20);
+      tl.fromTo("#digital-pass-card", { y: 40, opacity: 0.25, scale: 0.95 }, { y: 0, opacity: 0.62, scale: 0.97, duration: 0.45, ease: "power2.out" }, 9.50);
+
+      // Cursor enters from bottom-right of button stage and lands cleanly right beside the label on Reserve button
+      tl.fromTo("#sim-cursor", { x: 240, y: 110, opacity: 0, scale: 1 }, { x: 240, y: 110, opacity: 1, duration: 0.20, ease: "power1.out" }, 9.65);
+      tl.to("#sim-cursor", { x: 185, y: 14, duration: 0.62, ease: "power3.inOut", immediateRender: false }, 9.85);
+
+      // Tactile press & ripple burst on beat 10.54s (separate non-yoyo emerald lock for AA contrast)
+      tl.to("#sim-cursor", { scale: 0.84, duration: 0.09, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 10.54);
+      tl.to("#sim-cursor", { x: 215, y: 26, opacity: 0.9, duration: 0.35, ease: "power2.out", immediateRender: false }, 10.85);
+      tl.to("#reserve-btn", { scale: 0.94, duration: 0.09, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 10.54);
+      tl.fromTo("#reserve-btn", { backgroundColor: "#315EF4" }, { backgroundColor: "#0D5E40", duration: 0.22, ease: "power2.out", immediateRender: false }, 10.66);
+
+      tl.set(["#ripple-1", "#ripple-2"], { opacity: 0.9, scale: 0.2 }, 10.56);
+      tl.to(["#ripple-1", "#ripple-2"], { scale: 3.4, opacity: 0, duration: 0.65, ease: "power2.out", stagger: 0.09, immediateRender: false }, 10.56);
+
+      // Digital Pass ignites to full brilliance & QR cells assemble onto strong cue 12.65s
+      tl.to("#digital-pass-card", { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, 11.06);
+      tl.fromTo("#pass-badge", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.6)" }, 11.60);
+      tl.to(qrCells, { opacity: 1, duration: 0.22, ease: "power1.out", stagger: { amount: 0.72, from: "start" } }, 11.80);
+
+      // Lateral whip Handoff 3 -> 4 at T = 14.00s (cue 14.22s)
+      tl.fromTo("#s3-layer", { x: 0, opacity: 1 }, { x: -420, opacity: 0, duration: 0.20, ease: "power3.in", immediateRender: false }, 14.00);
+
+      // ─────────────────────────────────────────────────────────────────
+      // SCENE 4 (14.00s - 18.20s) — Whip in 14.22s, Count + Calendar
+      // ─────────────────────────────────────────────────────────────────
+      tl.fromTo("#s4-layer", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 14.22);
+      tl.fromTo("#s4-heading", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }, 14.26);
+      tl.fromTo("#kpi-card", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "expo.out" }, 14.32);
+
+      const rsvpEl = document.getElementById("rsvp-counter");
+      const rsvpState = { val: 0 };
+      tl.to(rsvpState, {
+        val: 1480,
+        duration: 1.35,
+        ease: "power3.out",
+        onUpdate: () => {
+          rsvpEl.textContent = Math.round(rsvpState.val).toLocaleString("en-US");
+        }
+      }, 14.38);
+      tl.fromTo("#rsvp-counter", { scale: 0.75 }, { scale: 1, duration: 1.35, ease: "power3.out" }, 14.38);
+      tl.fromTo("#rsvp-suffix", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 15.68);
+
+      tl.fromTo("#bar-fill-1", { scaleX: 0 }, { scaleX: 0.94, duration: 0.90, ease: "power3.out" }, 14.50);
+      tl.fromTo("#bar-fill-2", { scaleX: 0 }, { scaleX: 0.82, duration: 0.90, ease: "power3.out" }, 14.70);
+
+      tl.fromTo("#cal-panel", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 14.38);
+      tl.fromTo(["#slot-1", "#slot-2", "#slot-3"], { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.14 }, 14.65);
+      tl.fromTo("#cal-status-pill", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.7)" }, 15.28);
+
+      // Focus-zoom pull-back Handoff 4 -> 5 at T = 17.75s (cue 17.91s)
+      tl.fromTo("#s4-layer", { scale: 1, opacity: 1 }, { scale: 0.90, opacity: 0, duration: 0.20, ease: "power2.in", immediateRender: false }, 17.75);
+
+      // ─────────────────────────────────────────────────────────────────
+      // SCENE 5 (17.75s - 22.00s) — Outro Lock-Up (Holds Bright through Frame 660)
+      // ─────────────────────────────────────────────────────────────────
+      tl.fromTo("#s5-layer", { scale: 1.10, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 17.97);
+      tl.fromTo("#s5-badge", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power2.out" }, 18.02);
+      tl.fromTo("#s5-title", { y: 42, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 18.12);
+      tl.fromTo("#s5-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }, 18.35);
+      tl.fromTo("#s5-cta", { y: 24, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 18.55);
+      tl.fromTo("#s5-foot", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 18.75);
+
+      // Register timeline once fully constructed
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

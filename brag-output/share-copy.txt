@@ -1,0 +1,29 @@
+# VITB Events — Launch Video Share Copy
+
+## X / Twitter
+Built VITB Events — an Apple-inspired campus event discovery, instant digital pass, and multi-venue scheduling platform for VIT Bhopal.
+
+One tap from event discovery to an Apple Wallet QR pass, paired with club ticketing analytics and clash-free campus scheduling.
+
+#VITBhopal #UIUX #WebDev #React #TypeScript
+
+---
+
+## LinkedIn
+Introducing VITB Events — a complete event discovery and campus operations platform built for VIT Bhopal.
+
+What is inside:
+- Student Discover & Explore: curated campus events (samVITya'26, Health Hackathon 3.0, Tech Frenzy) with instant RSVP and QR digital gate passes.
+- Club Command Center: publish events, track live registration velocity, and verify passes at the venue.
+- Multi-Venue Calendar: real-time campus venue scheduling with automatic clash detection across Main Amphitheatre, AB1 Auditorium, and AB2.
+
+Built with React, TypeScript, Tailwind CSS, and Framer Motion — launch video generated with HyperFrames.
+
+---
+
+## Instagram / Reels Caption
+YOUR CAMPUS. YOUR MOMENT. YOUR STAGE.
+Built VITB Events — discover every hackathon, keynote, workshop, and concert on campus, claim instant QR digital passes, and keep every venue clash-free.
+
+One Campus. Every Event. One Platform.
+#VITBEvents #VITBhopal #ProductDesign #UIUX #Frontend
